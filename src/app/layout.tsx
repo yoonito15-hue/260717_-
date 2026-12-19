@@ -3,6 +3,7 @@ import { Inter, Noto_Sans_KR } from "next/font/google";
 import { siteConfig } from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { AuthProvider } from "@/components/eq/AuthProvider";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -125,9 +126,11 @@ export default function RootLayout({
       className={cn("h-full", "antialiased", inter.variable, notoSansKr.variable, "font-sans")}
     >
       <body className="min-h-full flex flex-col bg-canvas text-ink font-sans">
-        <Header />
-        {children}
-        <Footer />
+        <AuthProvider>
+          <Header />
+          {children}
+          <Footer />
+        </AuthProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
