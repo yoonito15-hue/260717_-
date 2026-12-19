@@ -5,11 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Button from "@/components/ui/PillButton";
+import { useAuth } from "@/components/eq/AuthProvider";
 
 const navItems = [
   { href: "/about", label: "비타라움 소개" },
   { href: "/resources", label: "무료 자료" },
   { href: "/programs", label: "프로그램" },
+  { href: "/eq/test", label: "EQ 5유형 진단" },
   { href: "/insights", label: "인사이트" },
   { href: "/contact", label: "문의하기" },
 ];
@@ -17,6 +19,8 @@ const navItems = [
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const { configured, session } = useAuth();
+  const member = configured ? (session ? { href: "/eq", label: "내 EQ충전소" } : { href: "/login", label: "로그인" }) : null;
 
   return (
     <header className="sticky top-0 z-50 border-b border-hairline/70 bg-canvas/85 backdrop-blur-md">
@@ -34,7 +38,7 @@ export default function Header() {
           </span>
           <span className="text-heading-sm text-ink">비타라움</span>
         </Link>
-        <nav className="hidden gap-8 text-body-md text-ink-mute md:flex">
+        <nav className="hidden gap-6 text-body-md text-ink-mute md:flex">
           {navItems.map((item) => {
             const active = pathname === item.href;
             return (
@@ -53,6 +57,14 @@ export default function Header() {
           })}
         </nav>
         <div className="flex items-center gap-2">
+          {member && (
+            <Link
+              href={member.href}
+              className="text-body-md hidden min-h-11 items-center rounded-full px-3 text-ink-mute transition-colors hover:text-primary-deep sm:inline-flex"
+            >
+              {member.label}
+            </Link>
+          )}
           <Button href="/contact" variant="primary" className="hidden sm:inline-flex">
             상담 신청하기
           </Button>
@@ -103,6 +115,15 @@ export default function Header() {
               </Link>
             );
           })}
+          {member && (
+            <Link
+              href={member.href}
+              onClick={() => setOpen(false)}
+              className="rounded-md px-2 py-3 transition-colors hover:text-primary-deep"
+            >
+              {member.label}
+            </Link>
+          )}
           <Button
             href="/contact"
             variant="primary"
