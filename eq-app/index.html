@@ -634,7 +634,7 @@ function renderResult(p){
   <div><div class="rx" style="margin-top:0"><div><h3>몸 처방</h3><ul>${T.body.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
   <div><h3>마음 처방</h3><ul>${T.mind.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
   <p style="font-family:'Gothic A1';font-weight:700;font-size:21px;background:var(--volt);color:#1d1226;border-radius:20px;padding:18px 20px;margin:18px 0">${esc(T.s.mid[0])}</p>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="volt" id="r-today">오늘 체크인하기</button><button type="button" class="ghost" style="color:#fff" id="r-copy">결과 복사</button><button type="button" class="ghost" style="color:#fff" id="r-coach">코칭 신청</button></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="volt" id="r-today">오늘 배터리 측정하기</button><button type="button" class="ghost" style="color:#fff" id="r-copy">결과 복사</button><button type="button" class="ghost" style="color:#fff" id="r-coach">코칭 신청</button></div>
   <p class="status" id="r-copied" role="status"></p></div></div>`;
   $("r-today").onclick=()=>location.hash="today";
   $("r-coach").onclick=()=>location.hash="coach";
